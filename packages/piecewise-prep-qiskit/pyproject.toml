@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "piecewise-prep-qiskit"
+version = "0.1.0"
+description = "Qiskit-native circuits for piecewise-polynomial state preparation."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "piecewise-prep-core>=0.1.0",
+    "qiskit>=1.2",
+]
+
+[project.optional-dependencies]
+draw = ["matplotlib>=3.9", "pylatexenc>=2.11"]
+
+[tool.uv.sources]
+piecewise-prep-core = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/piecewise_prep_qiskit"]

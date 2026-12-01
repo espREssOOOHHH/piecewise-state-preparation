@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "piecewise-prep-core"
+version = "0.1.0"
+description = "Classical preprocessing and backend-neutral plans for piecewise state preparation."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "pyqsp==0.2.0",
+    "sympy>=1.13",
+    "typing-extensions>=4.5",
+]
+
+[project.optional-dependencies]
+fit = ["cvxpy>=1.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/piecewise_prep"]

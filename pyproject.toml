@@ -1,0 +1,62 @@
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "packages/piecewise-prep-core",
+    "packages/piecewise-prep-qiskit",
+    "packages/piecewise-prep-pennylane",
+]
+
+[tool.uv.sources]
+piecewise-prep-core = { workspace = true }
+piecewise-prep-qiskit = { workspace = true }
+piecewise-prep-pennylane = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "coverage>=7.6",
+    "cvxpy>=1.6",
+    "ipykernel>=6.29",
+    "jupyter>=1.1",
+    "matplotlib>=3.9",
+    "nbclient>=0.10",
+    "nbconvert>=7.16",
+    "nbformat>=5.10",
+    "pylatexenc>=2.11",
+    "pytest>=8.0",
+    "pylint>=4.1.5",
+    "piecewise-prep-core>=0.1.0",
+    "piecewise-prep-qiskit>=0.1.0",
+    "piecewise-prep-pennylane>=0.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [
+    "packages/piecewise-prep-core/src",
+    "packages/piecewise-prep-qiskit/src",
+    "packages/piecewise-prep-pennylane/src",
+]
+
+[tool.coverage.run]
+branch = true
+source = [
+    "piecewise_prep",
+    "piecewise_prep_qiskit",
+    "piecewise_prep_pennylane",
+]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+
+[tool.pylint.main]
+load-plugins = ["pylint.extensions.docparams"]
+
+[tool.pylint.docparams]
+default-docstring-type = "google"
+accept-no-param-doc = false
+accept-no-return-doc = false
+accept-no-raise-doc = false

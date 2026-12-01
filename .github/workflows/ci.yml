@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Pylint and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: true
+
+      - name: Install workspace and development dependencies
+        run: uv sync --all-packages --locked
+
+      - name: Run Pylint and Google-style docstring checks
+        run: |
+          uv run --group dev pylint --errors-only packages/piecewise-prep-core/src/piecewise_prep packages/piecewise-prep-qiskit/src/piecewise_prep_qiskit packages/piecewise-prep-pennylane/src/piecewise_prep_pennylane tests
+          uv run --group dev pylint --disable=all --enable=E,missing-param-doc,missing-return-doc,missing-raises-doc packages/piecewise-prep-core/src/piecewise_prep packages/piecewise-prep-qiskit/src/piecewise_prep_qiskit packages/piecewise-prep-pennylane/src/piecewise_prep_pennylane tests
+
+      - name: Run unit tests
+        run: uv run --group dev pytest -q
